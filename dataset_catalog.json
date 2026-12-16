@@ -1,0 +1,210 @@
+{
+  "categories": [
+    {
+      "slug": "wedding-decoration",
+      "name": "Wedding Decoration",
+      "description": "Floral ceremony arches, traditional mandaps, draped ceilings, and warm candlelit tablescapes.",
+      "cover_image": "/images/wedding-decoration/pastel-floral-arch.jpg",
+      "search_prompt": "Luxury wedding ceremony floral arch, draped fabric reception, warm ambient lighting and floral decor"
+    },
+    {
+      "slug": "photography",
+      "name": "Photography",
+      "description": "Candid documentary wedding coverage, golden-hour portraits, and atmospheric reception storytelling.",
+      "cover_image": "/images/photography/candid-wedding-photographer.jpg",
+      "search_prompt": "Wedding photographer capturing candid reception moments and golden hour outdoor couple portraits"
+    },
+    {
+      "slug": "bridal-makeup",
+      "name": "Bridal Makeup",
+      "description": "Soft-glam natural radiance, luminous bridal skin finishes, and traditional festive bridal artistry.",
+      "cover_image": "/images/bridal-makeup/soft-glam-bridal-makeup.jpg",
+      "search_prompt": "Bridal makeup artist applying soft glam natural beauty makeup or traditional crimson bridal look"
+    },
+    {
+      "slug": "venues-estates",
+      "name": "Venues & Estates",
+      "description": "Heritage palace courtyards, botanical glasshouse conservatories, and full-service banquet halls.",
+      "cover_image": "/images/venues-estates/heritage-palace-courtyard.jpg",
+      "search_prompt": "Grand heritage palace courtyard venue, botanical glasshouse estate, or evening banquet hall"
+    },
+    {
+      "slug": "catering",
+      "name": "Catering",
+      "description": "Artisan grazing tables, plated gourmet banquet courses, and bespoke wedding pastry and dessert bars.",
+      "cover_image": "/images/catering/luxury-grazing-table.jpg",
+      "search_prompt": "Luxury wedding catering grazing table, plated gourmet banquet dinner, and artisan dessert bar"
+    },
+    {
+      "slug": "live-entertainment",
+      "name": "Live Entertainment",
+      "description": "Garden string quartets, cocktail-hour jazz ensembles, and live acoustic performances for receptions.",
+      "cover_image": "/images/live-entertainment/string-quartet-garden.jpg",
+      "search_prompt": "Live string quartet or jazz band performing at an evening garden wedding or cocktail reception"
+    }
+  ],
+  "items": {
+    "bohoWedding.jpg": {
+      "portfolio_title": "Boho Draped Fairy-Light Reception",
+      "category": "Wedding Decoration",
+      "category_slug": "wedding-decoration",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Warm indoor reception featuring draped ivory ceiling fabric, lush greenery, crystal chandeliers, fairy lights, and round ivory banquet tables."
+    },
+    "birthday3.jpg": {
+      "portfolio_title": "Pastel Lawn Picnic & String Lights",
+      "category": "Wedding Decoration",
+      "category_slug": "wedding-decoration",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Golden-hour outdoor lawn gathering with low wooden tables, blush pink floor cushions, pampas grass centerpieces, and overhead string lights."
+    },
+    "wedding-decoration/pastel-floral-arch.jpg": {
+      "portfolio_title": "Pastel Rose Garden Ceremony Arch",
+      "category": "Wedding Decoration",
+      "category_slug": "wedding-decoration",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Outdoor estate ceremony with a full blush rose and white hydrangea floral arch, eucalyptus greenery, cross-back chairs, and a petal-lined lawn aisle."
+    },
+    "wedding-decoration/royal-mandap-dusk.jpg": {
+      "portfolio_title": "Carved Courtyard Mandap at Dusk",
+      "category": "Wedding Decoration",
+      "category_slug": "wedding-decoration",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Palace courtyard mandap styled with marigold and blush rose florals, cascading white jasmine garlands, flowing ivory silk drapes, and glowing brass diyas."
+    },
+    "photography/candid-wedding-photographer.jpg": {
+      "portfolio_title": "Candlelit Reception Documentary Coverage",
+      "category": "Photography",
+      "category_slug": "photography",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Documentary event photography capturing candid guest toasts and candlelit garden dining beneath warm bokeh string lights."
+    },
+    "photography/golden-hour-couple-portrait.jpg": {
+      "portfolio_title": "Olive Grove Golden-Hour Editorial",
+      "category": "Photography",
+      "category_slug": "photography",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Fine-art film-inspired outdoor portrait session in warm sunset light with soft natural skin tones and shallow depth of field."
+    },
+    "bridal-makeup/soft-glam-bridal-makeup.jpg": {
+      "portfolio_title": "Soft-Glam Luminous Bridal Artistry",
+      "category": "Bridal Makeup",
+      "category_slug": "bridal-makeup",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Natural daylight bridal beauty finish with warm skin-focused complexion work, soft rose-nude lips, and a textured updo with pearl pins."
+    },
+    "bridal-makeup/traditional-crimson-bridal-look.jpg": {
+      "portfolio_title": "Traditional Crimson & Gold Bridal Look",
+      "category": "Bridal Makeup",
+      "category_slug": "bridal-makeup",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Classic studio bridal styling pairing defined winged liner and rose-gold radiance with crimson embroidered attire and kundan jewelry."
+    },
+    "venues-estates/heritage-palace-courtyard.jpg": {
+      "portfolio_title": "Heritage Sandstone Palace Courtyard",
+      "category": "Venues & Estates",
+      "category_slug": "venues-estates",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Twilight architectural estate courtyard featuring illuminated stone arcades, manicured hedges, warm overhead lights, and formal reception seating."
+    },
+    "venues-estates/garden-glasshouse-estate.jpg": {
+      "portfolio_title": "Botanical Glasshouse Conservatory",
+      "category": "Venues & Estates",
+      "category_slug": "venues-estates",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Sunlit steel-and-glass conservatory venue with arched vaulted ceilings, indoor botanical trees, and crisp white-linen dining tables."
+    },
+    "corporate.jpg": {
+      "portfolio_title": "Evening Gala Ballroom & Stage",
+      "category": "Venues & Estates",
+      "category_slug": "venues-estates",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Full-service indoor gala venue outfitted with navy and terracotta table settings, candlelight centerpieces, and illuminated presentation staging."
+    },
+    "catering/luxury-grazing-table.jpg": {
+      "portfolio_title": "Sunlit Artisan Grazing & Canapés",
+      "category": "Catering",
+      "category_slug": "catering",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Curated cream-linen grazing table featuring artisan cheeses, fresh honeycomb, figs, edible flowers, smoked salmon crostini, and crystal stemware."
+    },
+    "catering/plated-gourmet-banquet.jpg": {
+      "portfolio_title": "Plated Herb-Crusted Banquet Course",
+      "category": "Catering",
+      "category_slug": "catering",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Fine-dining plated banquet entree with microgreens, glazed heirloom vegetables, brushed gold flatware, and candlelit linen presentation."
+    },
+    "catering/artisan-wedding-dessert-bar.jpg": {
+      "portfolio_title": "Tiered Cake & Patisserie Dessert Bar",
+      "category": "Catering",
+      "category_slug": "catering",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Three-tiered textured ivory buttercream wedding cake accented with figs and white roses, paired with macarons and miniature berry tarts."
+    },
+    "live-entertainment/string-quartet-garden.jpg": {
+      "portfolio_title": "Twilight Garden String Quartet",
+      "category": "Live Entertainment",
+      "category_slug": "live-entertainment",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Formally attired acoustic string quartet performing on a stone garden terrace beneath fairy-lit trees during a candlelit dinner reception."
+    },
+    "live-entertainment/live-jazz-cocktail-stage.jpg": {
+      "portfolio_title": "Amber-Lit Cocktail Jazz Ensemble",
+      "category": "Live Entertainment",
+      "category_slug": "live-entertainment",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Live saxophone, upright bass, and acoustic guitar trio performing on a warm amber-lit wooden stage for an evening cocktail hour."
+    },
+    "birthday.jpg": {
+      "portfolio_title": "Sage & Gold Safari Celebration Backdrop",
+      "category": "Event & Party Decor",
+      "category_slug": "event-decor",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Custom arched milestone backdrop in sage green, warm beige, and metallic gold balloon clusters with illustrated animal cutouts."
+    },
+    "birthday2.jpeg": {
+      "portfolio_title": "Ivory & Gold Balloon Arch Showcase",
+      "category": "Event & Party Decor",
+      "category_slug": "event-decor",
+      "vendor_name": null,
+      "location": null,
+      "is_sample": true,
+      "style_summary": "Minimal white and champagne-gold balloon garland framing clean pedestal cake stands and soft ivory floral accents."
+    }
+  }
+}

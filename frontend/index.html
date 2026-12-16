@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Occasia — AI-Powered Event Vendor Discovery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/frontend/css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="site-header" id="top">
+        <div class="container nav-inner">
+            <a href="#hero" class="brand-logo" aria-label="Occasia Home">
+                <svg class="brand-mark" width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="2" y="2" width="32" height="32" rx="10" fill="#35213F"/>
+                    <path d="M18 8C13.5817 8 10 11.5817 10 16V25H26V16C26 11.5817 22.4183 8 18 8Z" stroke="#C6A36A" stroke-width="1.6"/>
+                    <circle cx="18" cy="17" r="3.2" fill="#D9A6A1"/>
+                </svg>
+                <span class="brand-wordmark">Occasia</span>
+            </a>
+
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+                <a href="#hero" class="nav-link">Home</a>
+                <a href="#search-studio" class="nav-link">Explore Vendors</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#categories" class="nav-link">Categories</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <div class="eyebrow-pill">
+                        <span class="eyebrow-dot"></span>
+                        <span>Visual &amp; Text AI Discovery</span>
+                    </div>
+                    <h1 class="hero-title">Find the Perfect Vendors for Your Perfect Moments.</h1>
+                    <p class="hero-subtitle">
+                        Discover event professionals through the styles you love. Search with a photo, a description, or both.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#search-studio" class="btn btn-primary" id="hero-cta-search">
+                            Start Visual Search
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="#categories" class="btn btn-secondary">Browse Categories</a>
+                    </div>
+                    <div class="hero-capabilities">
+                        <div class="capability-item">
+                            <span class="capability-title">Text Search</span>
+                            <span class="capability-desc">Describe colors, mood &amp; theme</span>
+                        </div>
+                        <div class="capability-divider" aria-hidden="true"></div>
+                        <div class="capability-item">
+                            <span class="capability-title">Image Search</span>
+                            <span class="capability-desc">Drop any inspiration photo</span>
+                        </div>
+                        <div class="capability-divider" aria-hidden="true"></div>
+                        <div class="capability-item">
+                            <span class="capability-title">Hybrid Fusion</span>
+                            <span class="capability-desc">Combine photo + prompt together</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual" aria-label="Sample event aesthetics">
+                    <div class="collage-card collage-main">
+                        <img src="/images/wedding-decoration/pastel-floral-arch.jpg" alt="Outdoor wedding ceremony floral arch with pastel blush roses and wooden chairs" loading="eager">
+                        <span class="collage-tag">Sample · Wedding Decoration</span>
+                    </div>
+                    <div class="collage-stack">
+                        <div class="collage-card collage-top">
+                            <img src="/images/venues-estates/heritage-palace-courtyard.jpg" alt="Heritage sandstone palace courtyard reception lit with warm string lights" loading="eager">
+                            <span class="collage-tag">Venues &amp; Estates</span>
+                        </div>
+                        <div class="collage-card collage-bottom">
+                            <img src="/images/catering/luxury-grazing-table.jpg" alt="Artisan wedding catering grazing table with fresh figs and florals" loading="eager">
+                            <span class="collage-tag">Catering</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI-Powered Search Panel -->
+        <section class="search-section" id="search-studio">
+            <div class="container">
+                <div class="search-card">
+                    <div class="search-card-header">
+                        <div>
+                            <span class="section-eyebrow">Multimodal AI Studio</span>
+                            <h2 class="section-title">Search by Style, Vision, or Both</h2>
+                            <p class="section-lead">
+                                Powered by CLIP embeddings and FAISS similarity matching across our indexed vendor portfolio.
+                            </p>
+                        </div>
+                        <div class="engine-status" id="engine-status" aria-live="polite">
+                            <span class="status-dot status-checking"></span>
+                            <span class="status-text">Connecting to search engine...</span>
+                        </div>
+                    </div>
+
+                    <!-- 3 Search Modes Indicator -->
+                    <div class="search-modes" role="tablist" aria-label="Search modes">
+                        <button type="button" class="mode-pill is-active" data-mode-hint="text" id="mode-pill-text">
+                            <span class="mode-num">01</span>
+                            <span>Text Search</span>
+                        </button>
+                        <button type="button" class="mode-pill" data-mode-hint="image" id="mode-pill-image">
+                            <span class="mode-num">02</span>
+                            <span>Image Search</span>
+                        </button>
+                        <button type="button" class="mode-pill" data-mode-hint="hybrid" id="mode-pill-hybrid">
+                            <span class="mode-num">03</span>
+                            <span>Combined Text + Image</span>
+                        </button>
+                    </div>
+
+                    <form id="search-form" novalidate>
+                        <div class="search-inputs-grid">
+                            <!-- Text Prompt Panel -->
+                            <div class="input-panel">
+                                <label for="query-input" class="field-label">
+                                    Describe Your Event Aesthetic
+                                    <span class="label-hint">Optional if uploading a photo</span>
+                                </label>
+                                <textarea
+                                    id="query-input"
+                                    name="query"
+                                    class="query-textarea"
+                                    rows="4"
+                                    placeholder="Elegant outdoor wedding with pastel pink flowers, warm lighting and minimal decoration."
+                                ></textarea>
+
+                                <div class="quick-prompts">
+                                    <span class="quick-label">Try an example:</span>
+                                    <button type="button" class="prompt-chip" data-prompt="Outdoor garden wedding ceremony with pastel blush floral arch and warm sunlight">
+                                        Pastel floral arch
+                                    </button>
+                                    <button type="button" class="prompt-chip" data-prompt="Soft-glam luminous bridal makeup with pearl hairpins in natural light">
+                                        Soft-glam bridal look
+                                    </button>
+                                    <button type="button" class="prompt-chip" data-prompt="Live string quartet performing at an evening garden wedding under fairy lights">
+                                        Garden string quartet
+                                    </button>
+                                    <button type="button" class="prompt-chip" data-prompt="Artisan wedding grazing table and plated gourmet banquet dinner">
+                                        Luxury catering
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Drag-and-Drop Image Upload Panel -->
+                            <div class="upload-panel">
+                                <label for="image-input" class="field-label">
+                                    Upload Inspiration Photo
+                                    <span class="label-hint">PNG, JPG, JPEG, or WebP (max 15 MB)</span>
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="image-input"
+                                    name="image"
+                                    accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+                                    class="sr-only"
+                                >
+
+                                <!-- Dropzone Empty State -->
+                                <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload an inspiration image by clicking or dragging and dropping">
+                                    <div class="dropzone-icon" aria-hidden="true">
+                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+                                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                            <polyline points="21 15 16 10 5 21"></polyline>
+                                        </svg>
+                                    </div>
+                                    <p class="dropzone-title">Drag &amp; drop a reference image here</p>
+                                    <p class="dropzone-subtitle">or <span class="dropzone-browse">browse from your device</span></p>
+                                </div>
+
+                                <!-- Image Preview State -->
+                                <div class="image-preview-card hidden" id="image-preview-card">
+                                    <div class="preview-thumb-wrap">
+                                        <img id="image-preview-img" src="" alt="Selected inspiration image preview">
+                                    </div>
+                                    <div class="preview-meta">
+                                        <span class="preview-badge">Inspiration Photo Ready</span>
+                                        <p class="preview-filename" id="preview-filename"></p>
+                                        <p class="preview-filesize" id="preview-filesize"></p>
+                                        <div class="preview-actions">
+                                            <button type="button" class="btn-inline" id="replace-image-btn">Replace Image</button>
+                                            <button type="button" class="btn-inline btn-inline-danger" id="remove-image-btn">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inline Validation / Error Banner -->
+                        <div class="alert-banner hidden" id="search-alert" role="alert">
+                            <div class="alert-content">
+                                <strong class="alert-title" id="alert-title">Notice</strong>
+                                <p class="alert-message" id="alert-message"></p>
+                            </div>
+                            <button type="button" class="alert-close" id="alert-close" aria-label="Dismiss message">&times;</button>
+                        </div>
+
+                        <!-- Search Submit Bar -->
+                        <div class="search-footer-bar">
+                            <div class="active-mode-summary" id="active-mode-summary">
+                                Enter a style description, upload a photo, or combine both to search.
+                            </div>
+                            <div class="search-btn-group">
+                                <button type="button" class="btn btn-ghost hidden" id="reset-search-btn">Clear All</button>
+                                <button type="submit" class="btn btn-primary btn-search" id="search-submit-btn">
+                                    <span class="btn-label">Search Portfolio</span>
+                                    <span class="btn-spinner hidden" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Results / Portfolio Showcase Section -->
+        <section class="results-section" id="results-section" aria-live="polite">
+            <div class="container">
+                <div class="results-header">
+                    <div>
+                        <span class="section-eyebrow" id="results-eyebrow">Indexed Portfolio</span>
+                        <h2 class="section-title" id="results-heading">Curated Style Showcase</h2>
+                        <p class="section-lead" id="results-subtext">
+                            Showing all indexed sample portfolios currently in the FAISS database. Run a search above to rank by visual &amp; semantic match.
+                        </p>
+                    </div>
+                    <button type="button" class="btn btn-secondary hidden" id="show-all-btn">View All Indexed Samples</button>
+                </div>
+
+                <!-- Category Filter Bar -->
+                <div class="filter-bar" id="category-filter-bar" role="group" aria-label="Filter portfolio by category">
+                    <button type="button" class="filter-chip is-active" data-filter-category="all">All Categories</button>
+                    <button type="button" class="filter-chip" data-filter-category="wedding-decoration">Wedding Decoration</button>
+                    <button type="button" class="filter-chip" data-filter-category="photography">Photography</button>
+                    <button type="button" class="filter-chip" data-filter-category="bridal-makeup">Bridal Makeup</button>
+                    <button type="button" class="filter-chip" data-filter-category="venues-estates">Venues &amp; Estates</button>
+                    <button type="button" class="filter-chip" data-filter-category="catering">Catering</button>
+                    <button type="button" class="filter-chip" data-filter-category="live-entertainment">Live Entertainment</button>
+                </div>
+
+                <!-- Loading Skeleton Grid -->
+                <div class="results-grid hidden" id="loading-skeletons" aria-hidden="true">
+                    <div class="skeleton-card">
+                        <div class="skeleton-img shimmer"></div>
+                        <div class="skeleton-body">
+                            <div class="skeleton-line skeleton-line-sm shimmer"></div>
+                            <div class="skeleton-line skeleton-line-lg shimmer"></div>
+                            <div class="skeleton-line skeleton-line-md shimmer"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-img shimmer"></div>
+                        <div class="skeleton-body">
+                            <div class="skeleton-line skeleton-line-sm shimmer"></div>
+                            <div class="skeleton-line skeleton-line-lg shimmer"></div>
+                            <div class="skeleton-line skeleton-line-md shimmer"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-img shimmer"></div>
+                        <div class="skeleton-body">
+                            <div class="skeleton-line skeleton-line-sm shimmer"></div>
+                            <div class="skeleton-line skeleton-line-lg shimmer"></div>
+                            <div class="skeleton-line skeleton-line-md shimmer"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Grid -->
+                <div class="results-grid" id="results-grid"></div>
+
+                <!-- Empty / No Matching Results State -->
+                <div class="state-card hidden" id="empty-state">
+                    <div class="state-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <h3 class="state-title" id="empty-state-title">No Close Matches Found</h3>
+                    <p class="state-description" id="empty-state-desc">
+                        None of the currently indexed portfolio images crossed the minimum CLIP similarity threshold (0.20) for that query. Try describing colors, lighting, or event themes, or browse the indexed samples.
+                    </p>
+                    <div class="state-actions">
+                        <button type="button" class="btn btn-primary" id="empty-try-example-btn">Try Pastel Wedding Example</button>
+                        <button type="button" class="btn btn-secondary" id="empty-show-all-btn">Browse All Indexed Photos</button>
+                    </div>
+                </div>
+
+                <!-- Backend Unavailable State -->
+                <div class="state-card state-card-warning hidden" id="offline-state">
+                    <div class="state-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <h3 class="state-title">Search Backend Unavailable</h3>
+                    <p class="state-description" id="offline-state-desc">
+                        We could not reach the FastAPI CLIP &amp; FAISS backend. Make sure the server is running and try again.
+                    </p>
+                    <div class="state-actions">
+                        <button type="button" class="btn btn-primary" id="retry-connection-btn">Retry Connection</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inspiration / Categories Section -->
+        <section class="categories-section" id="categories">
+            <div class="container">
+                <div class="section-header-center">
+                    <span class="section-eyebrow">Event Disciplines</span>
+                    <h2 class="section-title">Explore Occasia Categories</h2>
+                    <p class="section-lead">
+                        Select a supported category to launch a real CLIP AI style search across the indexed portfolio.
+                    </p>
+                </div>
+
+                <div class="categories-grid" id="categories-grid">
+                    <article class="category-card">
+                        <div class="category-image-wrap">
+                            <img src="/images/wedding-decoration/pastel-floral-arch.jpg" alt="Outdoor wedding ceremony floral arch with pastel blush roses and eucalyptus greenery" loading="lazy">
+                        </div>
+                        <div class="category-body">
+                            <span class="category-badge" data-count-slug="wedding-decoration">Indexed Category</span>
+                            <h3 class="category-title">Wedding Decoration</h3>
+                            <p class="category-desc">
+                                Floral ceremony arches, traditional mandaps, draped ceilings, and warm candlelit tablescapes.
+                            </p>
+                            <button type="button" class="category-action" data-category-slug="wedding-decoration" data-category-query="Luxury wedding ceremony floral arch, draped fabric reception, warm ambient lighting and floral decor">
+                                Search Wedding Decoration
+                                <span aria-hidden="true">&rarr;</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="category-card">
+                        <div class="category-image-wrap">
+                            <img src="/images/photography/candid-wedding-photographer.jpg" alt="Wedding photographer capturing candid candlelit garden reception moments" loading="lazy">
+                        </div>
+                        <div class="category-body">
+                            <span class="category-badge" data-count-slug="photography">Indexed Category</span>
+                            <h3 class="category-title">Photography</h3>
+                            <p class="category-desc">
+                                Candid documentary wedding coverage, golden-hour portraits, and atmospheric reception storytelling.
+                            </p>
+                            <button type="button" class="category-action" data-category-slug="photography" data-category-query="Wedding photographer capturing candid reception moments and golden hour outdoor couple portraits">
+                                Search Photography
+                                <span aria-hidden="true">&rarr;</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="category-card">
+                        <div class="category-image-wrap">
+                            <img src="/images/bridal-makeup/soft-glam-bridal-makeup.jpg" alt="Bride receiving soft-glam luminous bridal makeup in natural window light" loading="lazy">
+                        </div>
+                        <div class="category-body">
+                            <span class="category-badge" data-count-slug="bridal-makeup">Indexed Category</span>
+                            <h3 class="category-title">Bridal Makeup</h3>
+                            <p class="category-desc">
+                                Soft-glam natural radiance, luminous bridal skin finishes, and traditional festive bridal artistry.
+                            </p>
+                            <button type="button" class="category-action" data-category-slug="bridal-makeup" data-category-query="Bridal makeup artist applying soft glam natural beauty makeup or traditional crimson bridal look">
+                                Search Bridal Makeup
+                                <span aria-hidden="true">&rarr;</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="category-card">
+                        <div class="category-image-wrap">
+                            <img src="/images/venues-estates/heritage-palace-courtyard.jpg" alt="Grand heritage sandstone palace courtyard illuminated with string lights for an outdoor reception" loading="lazy">
+                        </div>
+                        <div class="category-body">
+                            <span class="category-badge" data-count-slug="venues-estates">Indexed Category</span>
+                            <h3 class="category-title">Venues &amp; Estates</h3>
+                            <p class="category-desc">
+                                Heritage palace courtyards, botanical glasshouse conservatories, and full-service banquet halls.
+                            </p>
+                            <button type="button" class="category-action" data-category-slug="venues-estates" data-category-query="Grand heritage palace courtyard venue, botanical glasshouse estate, or evening banquet hall">
+                                Search Venues &amp; Estates
+                                <span aria-hidden="true">&rarr;</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="category-card">
+                        <div class="category-image-wrap">
+                            <img src="/images/catering/luxury-grazing-table.jpg" alt="Artisan wedding catering grazing table with cheeses, figs, edible flowers, and crystal stemware" loading="lazy">
+                        </div>
+                        <div class="category-body">
+                            <span class="category-badge" data-count-slug="catering">Indexed Category</span>
+                            <h3 class="category-title">Catering</h3>
+                            <p class="category-desc">
+                                Artisan grazing tables, plated gourmet banquet courses, and bespoke wedding pastry and dessert bars.
+                            </p>
+                            <button type="button" class="category-action" data-category-slug="catering" data-category-query="Luxury wedding catering grazing table, plated gourmet banquet dinner, and artisan dessert bar">
+                                Search Catering
+                                <span aria-hidden="true">&rarr;</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="category-card">
+                        <div class="category-image-wrap">
+                            <img src="/images/live-entertainment/string-quartet-garden.jpg" alt="Live string quartet performing at a twilight garden wedding reception beneath fairy lights" loading="lazy">
+                        </div>
+                        <div class="category-body">
+                            <span class="category-badge" data-count-slug="live-entertainment">Indexed Category</span>
+                            <h3 class="category-title">Live Entertainment</h3>
+                            <p class="category-desc">
+                                Garden string quartets, cocktail-hour jazz ensembles, and live acoustic performances for receptions.
+                            </p>
+                            <button type="button" class="category-action" data-category-slug="live-entertainment" data-category-query="Live string quartet or jazz band performing at an evening garden wedding or cocktail reception">
+                                Search Live Entertainment
+                                <span aria-hidden="true">&rarr;</span>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-section" id="how-it-works">
+            <div class="container">
+                <div class="section-header-center">
+                    <span class="section-eyebrow">Under the Hood</span>
+                    <h2 class="section-title">How Occasia Matches Your Aesthetic</h2>
+                    <p class="section-lead">
+                        Built on real multimodal AI embeddings—not rigid keyword tags—so visual inspiration translates directly into results.
+                    </p>
+                </div>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <span class="step-number">01</span>
+                        <h3 class="step-title">Describe or Upload</h3>
+                        <p class="step-desc">
+                            Start with natural language, drag in a reference photo, or combine both to capture color palette, lighting, and atmosphere together.
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-number">02</span>
+                        <h3 class="step-title">CLIP Vector Fusion</h3>
+                        <p class="step-desc">
+                            OpenAI CLIP encodes text and imagery into L2-normalized 512-dimensional vectors and fuses hybrid queries in shared semantic space.
+                        </p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-number">03</span>
+                        <h3 class="step-title">FAISS Similarity Ranking</h3>
+                        <p class="step-desc">
+                            A fast FAISS inner-product index ranks indexed portfolio photography by cosine similarity and returns the strongest matches.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Portfolio / Vendor Detail Modal -->
+    <div class="modal-backdrop hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" id="modal-close" aria-label="Close details">&times;</button>
+            <div class="modal-layout">
+                <div class="modal-media-col">
+                    <div class="modal-image-wrap">
+                        <img id="modal-img" src="" alt="">
+                    </div>
+                    <div class="modal-gallery-strip hidden" id="modal-gallery-strip" aria-label="Category portfolio gallery"></div>
+                </div>
+                <div class="modal-info">
+                    <div class="modal-badges">
+                        <span class="section-eyebrow" id="modal-badge">Portfolio Item</span>
+                        <span class="source-badge source-sample" id="modal-source-badge">Sample Portfolio</span>
+                    </div>
+                    <h3 class="modal-title" id="modal-title"></h3>
+                    <p class="modal-summary" id="modal-summary"></p>
+
+                    <dl class="modal-meta-list">
+                        <div class="meta-row">
+                            <dt>Category</dt>
+                            <dd id="modal-category"></dd>
+                        </div>
+                        <div class="meta-row">
+                            <dt>Vendor Profile</dt>
+                            <dd id="modal-vendor"></dd>
+                        </div>
+                        <div class="meta-row">
+                            <dt>Location</dt>
+                            <dd id="modal-location"></dd>
+                        </div>
+                        <div class="meta-row">
+                            <dt>Dataset File</dt>
+                            <dd id="modal-filename"></dd>
+                        </div>
+                        <div class="meta-row">
+                            <dt>FAISS Index ID</dt>
+                            <dd id="modal-index"></dd>
+                        </div>
+                        <div class="meta-row hidden" id="modal-score-row">
+                            <dt>CLIP Cosine Similarity</dt>
+                            <dd id="modal-score"></dd>
+                        </div>
+                        <div class="meta-row hidden" id="modal-mode-row">
+                            <dt>Search Mode</dt>
+                            <dd id="modal-mode"></dd>
+                        </div>
+                    </dl>
+
+                    <!-- Honest Enquiry / Style Brief Drawer -->
+                    <div class="enquiry-drawer hidden" id="modal-enquiry-drawer">
+                        <p class="enquiry-note" id="modal-enquiry-note"></p>
+                        <textarea id="modal-enquiry-brief" class="enquiry-brief-box" rows="3" readonly></textarea>
+                        <div class="enquiry-drawer-actions">
+                            <button type="button" class="btn-inline" id="copy-brief-btn">Copy Style Brief</button>
+                            <a href="/registration" class="btn-inline">Vendor Onboarding Portal &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-primary" id="modal-similar-btn">Find Visually Similar</button>
+                        <button type="button" class="btn btn-secondary" id="modal-enquiry-btn">Enquiry / Style Brief</button>
+                        <button type="button" class="btn btn-ghost" id="modal-dismiss-btn">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-wordmark footer-wordmark">Occasia</span>
+                <p class="footer-tagline">AI-Powered Event Vendor Discovery · CLIP + FAISS Multimodal Search</p>
+            </div>
+            <div class="footer-links">
+                <a href="#hero">Home</a>
+                <a href="#search-studio">Explore Vendors</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#categories">Categories</a>
+                <a href="/registration">Vendor Portal</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/frontend/jsfiles/app.js"></script>
+</body>
+</html>

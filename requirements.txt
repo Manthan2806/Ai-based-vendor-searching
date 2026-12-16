@@ -1,0 +1,16 @@
+--index-url https://download.pytorch.org/whl/cpu
+
+numpy
+Pillow
+torch
+torchvision
+torchaudio
+
+# Install remaining packages from PyPI after CPU PyTorch packages
+--index-url https://pypi.org/simple
+transformers
+faiss-cpu
+gradio
+fastapi
+uvicorn
+python-multipart

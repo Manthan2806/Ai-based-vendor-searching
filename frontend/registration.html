@@ -1,60 +1,79 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Event Management Portal - Auth</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>Occasia — Vendor &amp; Client Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        /* --- Base Styling --- */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
         }
 
         body {
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            /* Soft light background to make the glass effect visible */
-            background: linear-gradient(135deg, #fdfbfb 0%, #ffeef0 100%);
-            padding: 20px;
+            background: radial-gradient(circle at top right, #F3E5E2 0%, #FAF7F2 55%);
+            color: #29252A;
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            padding: 24px 16px;
         }
 
-        /* --- Glassmorphism Container --- */
+        .top-back-link {
+            margin-bottom: 18px;
+            color: #35213F;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .top-back-link:hover {
+            text-decoration: underline;
+        }
+
         .auth-container {
             width: 100%;
-            max-width: 500px;
-            background: rgba(255, 255, 255, 0.4);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            border-radius: 20px;
-            padding: 40px 30px;
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            max-width: 520px;
+            background: #FFFFFF;
+            border: 1px solid rgba(53, 33, 63, 0.12);
+            border-radius: 24px;
+            padding: 36px 30px;
+            box-shadow: 0 20px 50px rgba(53, 33, 63, 0.08);
+        }
+
+        .brand-eyebrow {
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #C6A36A;
+            margin-bottom: 6px;
         }
 
         .header-title {
             text-align: center;
-            color: #333;
-            font-weight: 600;
-            margin-bottom: 20px;
-            font-size: 1.5rem;
+            color: #35213F;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-weight: 700;
+            margin-bottom: 22px;
+            font-size: 2rem;
         }
 
-        /* --- Tabs --- */
         .tabs {
             display: flex;
-            justify-content: space-between;
-            margin-bottom: 30px;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 10px;
-            padding: 5px;
-            border: 1px solid rgba(255, 255, 255, 0.5);
+            margin-bottom: 26px;
+            background: #FAF7F2;
+            border-radius: 999px;
+            padding: 4px;
+            border: 1px solid rgba(53, 33, 63, 0.12);
         }
 
         .tab-btn {
@@ -62,23 +81,22 @@
             padding: 10px;
             border: none;
             background: transparent;
-            font-size: 1rem;
-            font-weight: 500;
-            color: #666;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #777078;
             cursor: pointer;
-            border-radius: 8px;
-            transition: all 0.3s ease;
+            border-radius: 999px;
+            transition: all 0.2s ease;
         }
 
         .tab-btn.active {
-            background: #e63946; /* Professional soft red accent */
-            color: white;
-            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.2);
+            background: #35213F;
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px rgba(53, 33, 63, 0.2);
         }
 
-        /* --- Forms & Inputs --- */
         .form-section {
-            display: none; /* Controlled by JS */
+            display: none;
         }
 
         .form-section.active {
@@ -86,94 +104,105 @@
         }
 
         .input-group {
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
         .input-group label {
             display: block;
-            font-size: 0.85rem;
-            color: #444;
+            font-size: 0.84rem;
+            color: #35213F;
             margin-bottom: 5px;
-            font-weight: 500;
+            font-weight: 600;
         }
 
-        /* Glassmorphism Inputs */
         .glass-input {
             width: 100%;
-            padding: 12px 15px;
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 10px;
-            font-size: 0.9rem;
-            color: #333;
+            padding: 11px 14px;
+            border: 1px solid rgba(53, 33, 63, 0.16);
+            background: #FAF7F2;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            color: #29252A;
             outline: none;
-            transition: all 0.3s ease;
+            transition: all 0.2s ease;
         }
 
         .glass-input:focus {
-            background: rgba(255, 255, 255, 0.8);
-            border-color: #e63946;
-            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+            background: #FFFFFF;
+            border-color: #35213F;
+            box-shadow: 0 0 0 3px rgba(53, 33, 63, 0.08);
         }
 
         select.glass-input {
-            appearance: none;
             cursor: pointer;
         }
 
-        /* --- Buttons & Links --- */
         .submit-btn {
             width: 100%;
-            padding: 12px;
-            background: #e63946;
-            color: white;
+            padding: 13px;
+            background: #35213F;
+            color: #FFFFFF;
             border: none;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 500;
+            border-radius: 999px;
+            font-size: 0.96rem;
+            font-weight: 600;
             cursor: pointer;
             margin-top: 10px;
-            transition: background 0.3s ease;
+            transition: background 0.2s ease, transform 0.15s ease;
         }
 
         .submit-btn:hover {
-            background: #d62828;
+            background: #26162E;
+            transform: translateY(-1px);
         }
 
         .toggle-link-container {
             text-align: center;
             margin-top: 20px;
-            font-size: 0.9rem;
-            color: #555;
+            font-size: 0.88rem;
+            color: #777078;
         }
 
         .toggle-link {
-            color: #e63946;
-            text-decoration: none;
+            color: #35213F;
             font-weight: 600;
             cursor: pointer;
+            text-decoration: underline;
         }
 
-        .toggle-link:hover {
-            text-decoration: underline;
+        .portal-notice {
+            margin-top: 16px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #F3E5E2;
+            border: 1px solid rgba(217, 166, 161, 0.7);
+            color: #35213F;
+            font-size: 0.85rem;
+            line-height: 1.45;
+        }
+
+        .portal-notice[hidden] {
+            display: none;
         }
     </style>
 </head>
 <body>
 
+    <a href="/" class="top-back-link">← Back to Occasia Search</a>
+
     <div class="auth-container">
+        <div class="brand-eyebrow">Occasia Partner &amp; Client Access</div>
         <h2 class="header-title" id="main-title">Create an Account</h2>
 
         <div class="tabs">
-            <button class="tab-btn active" id="tab-vendor" onclick="switchUserType('vendor')">Vendor</button>
-            <button class="tab-btn" id="tab-customer" onclick="switchUserType('customer')">Customer</button>
+            <button type="button" class="tab-btn active" id="tab-vendor" onclick="switchUserType('vendor')">Vendor</button>
+            <button type="button" class="tab-btn" id="tab-customer" onclick="switchUserType('customer')">Customer</button>
         </div>
 
         <div id="register-forms" class="form-section active">
-            
             <form id="form-vendor-reg" class="user-form active">
                 <div class="input-group">
-                    <label>Shop/Business Name</label>
+                    <label>Shop / Business Name</label>
                     <input type="text" class="glass-input" required>
                 </div>
                 <div class="input-group">
@@ -184,8 +213,9 @@
                     <label>Primary Service Category</label>
                     <select class="glass-input" required>
                         <option value="" disabled selected>Select a category...</option>
-                        <option value="decorator">Decorator</option>
+                        <option value="decorator">Wedding &amp; Event Decorator</option>
                         <option value="photographer">Photographer</option>
+                        <option value="bridal-makeup">Bridal Makeup Artist</option>
                         <option value="caterer">Caterer</option>
                         <option value="venue">Venue / Banquet</option>
                     </select>
@@ -251,7 +281,6 @@
         </div>
 
         <div id="login-forms" class="form-section">
-            
             <form id="form-vendor-login" class="user-form active">
                 <div class="input-group">
                     <label>Business Email</label>
@@ -281,10 +310,9 @@
             </div>
         </div>
 
+        <div class="portal-notice" id="portal-notice" hidden></div>
     </div>
 
-    <script src="registration.js">
-       
-    </script>
+    <script src="/frontend/jsfiles/registration.js"></script>
 </body>
 </html>
